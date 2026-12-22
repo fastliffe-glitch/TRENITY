@@ -47,3 +47,14 @@ Aucune recherche web ne permet de garantir qu'une liste contient « tous les pro
 Le dépôt original `Autumn-27/ARTEX` n'est plus publiquement accessible. Le développeur a annoncé en octobre 2026 l'arrêt des versions publiques et le passage du projet en source fermée. Le profil GitHub de l'auteur reste la seule référence officielle publique identifiée : https://github.com/Autumn-27. Le fork `BaaRai/ARTEX` est une continuation communautaire indépendante et ne doit pas être étiqueté comme le dépôt original. Aucune copie récupérée depuis un miroir ou un fork secondaire n'a été importée dans TRENITY : provenance et intégrité non garanties.
 
 Sources : Reuters (9 octobre 2026), FBI FLASH (13 novembre 2026), dépôt BaaRai/ARTEX et son README qui décrit explicitement son statut de continuation communautaire.
+
+
+## ARTEX retrouvé sur le GitHub du propriétaire
+
+La liste des dépôts accessibles au compte GitHub connecté a révélé trois dépôts ARTEX appartenant à `fastliffe-glitch` :
+
+- https://github.com/fastliffe-glitch/artex — public, branche `main`, README et code Go présents ; son README renvoie explicitement à BaaRai/ARTEX.
+- https://github.com/fastliffe-glitch/artex_nouveau- — public, branche `main`, README et code Go présents ; le README pointe vers Hinln/ARTEX et `go.mod` conserve le module `github.com/Autumn-27/artex`.
+- https://github.com/fastliffe-glitch/artex-private-mirror — privé, branche `main` ; son README indique explicitement que le code source complet et l'historique Git n'ont pas encore été transférés.
+
+Ces dépôts ont été retrouvés et leurs README/go.mod/LICENCE consultés. À ce stade, le candidat le plus intéressant pour examiner la lignée ARTEX issue d'Autumn-27 est `artex_nouveau-`, mais la filiation exacte n'est pas prouvée par une comparaison d'historique Git. Aucun contenu n'a été cloné, exécuté ou copié dans TRENITY ; les liens et statuts ont été ajoutés au catalogue pour éviter de présenter BaaRai comme l'unique source.
