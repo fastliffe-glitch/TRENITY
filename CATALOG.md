@@ -14,7 +14,7 @@
 
 | # | Projet | Dépôt identifié | Statut / remarque |
 |---:|---|---|---|
-| 1 | ARTEX | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | Fork communautaire ; l'upstream Autumn-27 a été retiré et le projet original est passé en propriétaire/fermé selon les informations publiques. Ne pas traiter le fork comme l'original. |
+| 1 | ARTEX (original) | [Autumn-27 — profil GitHub de l'auteur](https://github.com/Autumn-27) ; dépôt historique : `Autumn-27/ARTEX` (retiré, non public) | **Upstream original introuvable publiquement / retiré en octobre 2026.** L'auteur a annoncé l'arrêt des versions publiques et le passage en source fermée. Ne pas présenter un fork ou une archive non officielle comme le vrai dépôt. Le fork communautaire [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) est conservé séparément comme continuation, pas comme upstream. |
 | 2 | Cairn | [oritera/Cairn](https://github.com/oritera/Cairn) | Lien identifié ; vérifier licence, sandbox et maintenance avant test. |
 | 3 | CyberStrikeAI | [Ed1s0nZ/CyberStrikeAI](https://github.com/Ed1s0nZ/CyberStrikeAI) | Lien historique identifié, mais dépôt signalé comme indisponible ; ne pas supposer que le miroir/fork est officiel. |
 | 4 | PentestGPT | [GreyDGL/PentestGPT](https://github.com/GreyDGL/PentestGPT) | Lien identifié ; MIT affichée sur GitHub. |
@@ -120,5 +120,8 @@ Cette liste complémentaire n'est pas exhaustive. Les catalogues communautaires 
 - [insidetrust/awesome-ai-pentest](https://github.com/insidetrust/awesome-ai-pentest)
 - [scadastrangelove/awesome-ai-security-tools](https://github.com/scadastrangelove/awesome-ai-security-tools)
 - [evanthomasluke/awesome-ai-hacking-agents](https://github.com/evanthomasluke/awesome-ai-hacking-agents)
+- [Profil GitHub de l'auteur original ARTEX — Autumn-27](https://github.com/Autumn-27) (le dépôt ARTEX n'est plus public)
+- [Reuters — retrait d'ARTEX et passage en source fermée, 9 octobre 2026](https://www.reuters.com/world/china/chinese-developer-makes-artex-ai-agent-closed-source-after-korean-bank-hack-2026-10-09/)
+- [FBI — FLASH sur ARTEX, 13 novembre 2026](https://www.ic3.gov/CSA/2026/261113.Pdf)
 - [PentestGPT — dépôt officiel](https://github.com/GreyDGL/PentestGPT)
 - [PentAGI — dépôt officiel](https://github.com/vxcontrol/pentagi)
