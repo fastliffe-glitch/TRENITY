@@ -92,18 +92,19 @@
 
 ## Projets pertinents repérés en complément
 
-Cette veille a identifié des projets publics à examiner qui ne figurent pas dans les 75 noms initiaux :
+Ces projets n'étaient pas dans les 75 noms initiaux, mais apparaissent dans des listes de référence spécialisées. Ils élargissent la couverture sans prétendre à l'exhaustivité.
 
-| Projet | Dépôt | Note |
+| Projet | Dépôt | Type / remarque |
 |---|---|---|
-| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | Agent/MCP d'orchestration d'outils ; revue sécurité indispensable. |
-| CAI (Cybersecurity AI) | [aliasrobotics/cai](https://github.com/aliasrobotics/cai) | Dépôt archivé le 28 août 2026 ; ne pas classer comme activement maintenu. |
-| hackingBuddyGPT | [hackingBuddyGPT](https://github.com/ipa-lab/hackingBuddyGPT) | Assistant de tests de sécurité assistés par LLM. |
-| MANTIS | [Mantis](https://github.com/WithSecureLabs/MANTIS) | À vérifier avant inclusion définitive. |
-| Pentest Copilot | [pentest-copilot](https://github.com/bugbasesecurity/pentest-copilot) | Assistant de pentest basé navigateur. |
-| Reaper | [Reaper](https://github.com/GhostSecurity/Reaper) | Framework AppSec ; vérifier disponibilité et licence. |
-| AutoPT | À confirmer | Référence dans une liste de veille ; lien canonique à vérifier. |
-| Nebula | À confirmer | Plusieurs projets homonymes ; lien canonique à vérifier. |
+| HexStrike AI | [0x4m4/hexstrike-ai](https://github.com/0x4m4/hexstrike-ai) | Serveur MCP d'orchestration de nombreux outils ; surface d'exécution élevée, revue sécurité obligatoire. |
+| CAI (Cybersecurity AI) | [aliasrobotics/cai](https://github.com/aliasrobotics/cai) | Framework IA sécurité ; dépôt archivé le 28 août 2026 selon GitHub, donc non maintenu en amont. |
+| Pentest Copilot | [bugbasesecurity/pentest-copilot](https://github.com/bugbasesecurity/pentest-copilot) | Assistant de pentest dans le navigateur. |
+| Reaper | [ghostsecurity/reaper](https://github.com/ghostsecurity/reaper) | Proxy de validation de vulnérabilités web ; outil de test, pas nécessairement un agent autonome. |
+| AutoPentest | [JuliusHenke/autopentest](https://github.com/JuliusHenke/autopentest) | CLI de tests black-box assistés par LLM. À distinguer d'AutoPentester (#71). |
+| Nebula | [berylliumsec/nebula](https://github.com/berylliumsec/nebula) | Harness cybersécurité ; vérifier l'adéquation exacte au périmètre TRENITY. |
+| AI-OPS | [antoninoLorenzo/AI-OPS](https://github.com/antoninoLorenzo/AI-OPS) | Assistant de pentest fondé sur des LLM open source. |
+| Floki | [Cyb3rWard0g/floki](https://github.com/Cyb3rWard0g/floki) | Framework de workflows agentiques pour la cybersécurité. |
+| D-CIPHER / NYU CTF agents | [NYU-LLM-CTF/nyuctf_agents](https://github.com/NYU-LLM-CTF/nyuctf_agents) | Agents orientés CTF et benchmark, pas un pentester généraliste de production. |
 
 Cette liste complémentaire n'est pas exhaustive. Les catalogues communautaires évoluent rapidement et mélangent parfois outils, forks, benchmarks, projets de recherche et produits commerciaux.
 
