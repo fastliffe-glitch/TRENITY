@@ -40,3 +40,10 @@ Les huit fichiers initiaux ont été relus via l'API GitHub : README.md, CATALOG
 ## Limite de couverture
 
 Aucune recherche web ne permet de garantir qu'une liste contient « tous les projets open source » : les dépôts apparaissent, changent de nom, sont supprimés, archivés ou forkés. Le catalogue complémentaire est un échantillon de projets supplémentaires repérés, pas une liste exhaustive.
+
+
+## Vérification complémentaire — ARTEX original
+
+Le dépôt original `Autumn-27/ARTEX` n'est plus publiquement accessible. Le développeur a annoncé en octobre 2026 l'arrêt des versions publiques et le passage du projet en source fermée. Le profil GitHub de l'auteur reste la seule référence officielle publique identifiée : https://github.com/Autumn-27. Le fork `BaaRai/ARTEX` est une continuation communautaire indépendante et ne doit pas être étiqueté comme le dépôt original. Aucune copie récupérée depuis un miroir ou un fork secondaire n'a été importée dans TRENITY : provenance et intégrité non garanties.
+
+Sources : Reuters (9 octobre 2026), FBI FLASH (13 novembre 2026), dépôt BaaRai/ARTEX et son README qui décrit explicitement son statut de continuation communautaire.
