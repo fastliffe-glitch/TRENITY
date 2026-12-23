@@ -1,0 +1,115 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030811"><title>Fast Trinity</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:680px;background:radial-gradient(ellipse at 50% 30%,#082339,transparent 52%),#030811;color:#ecf9ff;font:15px system-ui;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}button,input{font:inherit;color:inherit;background:none;border:0;min-height:44px;cursor:pointer}button:active{opacity:.6}header,.row,form,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:66px;border-bottom:1px solid #163042;font-weight:900;letter-spacing:2px;font-style:italic}b,em{color:#5bf8ff}em{font-style:normal}small,label{font:11px monospace;letter-spacing:1px;color:#90b3ca}header button{font:11px monospace;color:#8cecf9}canvas{width:100%;height:clamp(202px,32dvh,350px);display:block}center{margin:-5px 0 20px;font:bold 11px monospace;letter-spacing:3px;color:#69f7ff}section,article,form,dialog{background:#091524dd;border:1px solid #1a374a;border-radius:17px;padding:13px}section{display:flex;justify-content:space-between;margin:9px 0 16px;gap:6px}section div{text-align:center;width:33%;font:bold 11px monospace;letter-spacing:1px}section div+div{border-left:1px solid #203348}section small{display:block;letter-spacing:0;margin-top:6px}section i{border:1px solid currentColor;border-radius:7px;display:block;width:30px;height:20px;margin:0 auto 8px;color:#55dce9;font:900 15px/15px monospace}section div:nth-child(2) i{color:#ba95ff}section div:nth-child(3) i{color:#84f7c4}.live i{animation:pulse .45s infinite alternate}@keyframes pulse{to{box-shadow:0 0 17px currentColor;transform:translateY(-4px)}}.row button,article button,dialog button{color:#6dedff;font-size:13px}article{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}article.user{background:#191732;margin-left:12%}article small{display:block;color:#62e5f8;margin-bottom:6px}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,680px);background:#030811;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}form{width:100%;padding:5px;border-color:#276279}input{min-width:0;flex:1;font-size:16px;cursor:text}form button{width:44px;font-size:22px;border-radius:12px}form button:last-child,#audit{color:#05121c;background:#56ecfa;font-weight:bold}#audit{border-radius:11px;padding:0 13px}dialog{color:white;background:#07101e;width:min(94%,570px);height:85dvh}dialog::backdrop{background:#000b}dialog input{width:100%;border-bottom:1px solid #276279}details{padding:14px 0;border-bottom:1px solid #193347;overflow-wrap:anywhere;line-height:1.6}summary{cursor:pointer}#hint{color:#9cb7ca;font-size:13px}svg{vertical-align:middle}button:disabled{opacity:.55} @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<header><span><em>◬ FAST</em> TRINITY</span><button id="pair">◌ LIAISON</button></header>
+<canvas aria-label="Visage holographique de Trinity"></canvas><center id="state">TRINITY • VEILLE</center>
+<div class="row"><label>ÉQUIPE / 03</label><button id="catalog">Catalogue ↗</button></div>
+<section><div><i>••</i>INDEX<small>En attente</small></div><div><i>••</i>QWEN<small>Hors ligne</small></div><div><i>••</i>VOIX<small>En veille</small></div></section>
+<div class="row"><button id="audit">Vérifier le catalogue</button><button id="voice">Voix désactivée</button></div>
+<main aria-live="polite"></main>
+<footer><form><button type="button" id="mic" aria-label="Dicter"><svg width="22" height="24" fill="none" stroke="#7eeffa" stroke-width="1.7"><rect x="7" y="2" width="8" height="13" rx="4"/><path d="M4 10v2a7 7 0 0014 0v-2M11 19v4"/></svg></button><input id="msg" placeholder="Parle à Trinity…" maxlength="3000" required aria-label="Message"><button aria-label="Envoyer">↑</button></form></footer>
+<dialog id="list"><div class="row"><strong>Inventaire · <span id="count"></span></strong><button id="closeList">Fermer ×</button></div><input id="search" placeholder="Rechercher un projet" aria-label="Recherche"><p id="hint">Source GitHub · CATALOG.md · Fiches en lecture seule. Aucun outil lancé.</p><div id="rows"></div></dialog>
+<dialog id="link"><div class="row"><strong>Associer le Mac</strong><button id="closeLink">Fermer ×</button></div><p>Colle ici la clé après le # du lien privé affiché sur ton Mac. Elle change à chaque démarrage du serveur.</p><input type="password" id="code" placeholder="Clé privée" autocomplete="off"><button id="save">Connecter</button><button id="forget">Déconnecter</button><p id="info"></p></dialog>
+<script>const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),bots=document.querySelectorAll('section div')
+let speaking=false,thinking=false,listen=false,spoken=false
+function draw(t){
+ const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2)
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ g.setTransform(d,0,0,d,w*d/2,h*d/2);g.clearRect(-w/2,-h/2,w,h)
+ g.scale(h/300,h/300)
+ const a=Math.sin(t*.00065)*.22
+ for(let i=0;i<180;i++){
+ let k=i*Math.PI/90,r=i%5?144:139
+ g.strokeStyle=i%15?'#247091':'#79fcff';g.beginPath();g.moveTo(r*Math.cos(k),r*Math.sin(k));g.lineTo(146*Math.cos(k),146*Math.sin(k));g.stroke()
+ }
+ for(let i=0;i<6;i++){g.beginPath();g.strokeStyle=['#347693','#9270ff','#63ffff'][i%3];let k=t*(thinking?.002:.00023)*(i%2?1:-1)+i*2;g.arc(0,0,126+i*2,k,k+.64);g.stroke()}
+ for(let y=-111;y<113;y+=2.6){
+ let v=y/113,r=82*Math.sqrt(1-v*v)*(1-.32*Math.max(v,0))
+ for(let j=-42;j<=42;j++){
+ let u=j*.037,x=r*Math.sin(u),z=r*Math.cos(u)
+ const bump=(X,Y,A,B)=>Math.exp(-(((Math.abs(x)-X)/A)**2+((y-Y)/B)**2))
+ z+=26*bump(0,19,10,14)+15*bump(0,0,9,38)+9*bump(34,-26,25,9)-14*bump(34,-10,21,10)+11*bump(0,54,28,12)+9*bump(42,19,22,17)
+ let eye=bump(32,-10-Math.abs(x)*.15,16,3),lip=bump(0,54-x*x*.008,19,speaking?4+3*Math.sin(t*.025):1.6)
+ let X=x*Math.cos(a)+z*Math.sin(a),Y=y+z*.035
+ g.fillStyle=eye>.22||lip>.3?'#edffff':'hsla('+(181+Math.abs(j)*1.6)+',100%,'+(42+z*.31)+'%,'+(.45+z*.006)+')'
+ let s=eye>.22?3.5:1.45;g.fillRect(X,Y,s,s)
+ }}
+ for(let side of [-1,1])for(let i=0;i<16;i++){let b=(speaking||listen?32:6)*(1+Math.sin(t*.01+i*.8));g.fillStyle='#57ebff99';g.fillRect(side*(153+i*4),-b/2,2,b+1)}
+}
+let last=-100
+function frame(t){if(t-last>48){draw(t);last=t}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame)}frame(0)
+function bot(i,status,active=false){
+ bots[i].classList.toggle('live',active);bots[i].querySelector('small').textContent=status
+ $('#state').textContent='TRINITY • '+(listen?'ÉCOUTE':speaking?'PAROLE':thinking?'RÉFLEXION':'VEILLE')
+}
+function add(text,user=false){
+ const el=document.createElement('article'),label=document.createElement('small')
+ label.textContent=user?'TOI':'◬ FAST TRINITY'
+ if(user)el.className='user'
+ el.append(label,text);$('main').append(el)
+ if($('main').children.length>1)window.scrollTo(0,document.body.scrollHeight)
+ if(!user&&spoken){
+ speechSynthesis.cancel()
+ const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR'
+ u.onstart=()=>{speaking=true;bot(2,'Lecture',true)}
+ u.onend=u.onerror=()=>{speaking=false;bot(2,'En veille')}
+ speechSynthesis.speak(u)
+ }
+}
+let data=[],historyChat=[]
+function filter(){
+ const rows=$('#rows');rows.replaceChildren()
+ for(const [id,name,note] of data){
+ if(!(id+' '+name).toLowerCase().includes($('#search').value.toLowerCase()))continue
+ const item=document.createElement('details'),s=document.createElement('summary')
+ s.textContent=id+' · '+name;item.append(s,note);rows.append(item)
+ }
+ $('#count').textContent=rows.children.length
+}
+async function audit(report){
+ $('#audit').disabled=true;bot(0,'Vérification',true)
+ try{
+ const arr=[[1,"ARTEX (archive retrouvée sur le GitHub du propriétaire)","Archive la plus probante : artex_nouveau- est un fork public de Hinln/ARTEX, décrit comme une sauvegarde basée sur Autumn-27/ARTEX v0.3.15, avec licence AGPL-3.0 et historique de commits conservé. Vérification des 5 derniers commits : plusieurs commits portent les auteurs Autumn-27/Autumn (dont le commit de version 0.3.15 du 7 octobre 2026), puis un commit de Hinln du 8 octobre. Le parent GitHub est Hinln/ARTEX. artex est une continuation communautaire renvoyant à BaaRai/ARTEX ; ne pas la confondre avec l'archive historique. artex-private-mirror est privé et distinct. L'archive retrouvée est donc une copie historique crédible, mais pas un dépôt upstream officiel actuellement maintenu par Autumn-27."],[2,"Cairn","Lien identifié ; vérifier licence, sandbox et maintenance avant test."],[3,"CyberStrikeAI","Lien historique identifié, mais dépôt signalé comme indisponible ; ne pas supposer que le miroir/fork est officiel."],[4,"PentestGPT","Lien identifié ; MIT affichée sur GitHub."],[5,"PentAGI","Lien identifié ; MIT signalée par les index consultés."],[6,"Strix","Lien identifié."],[7,"AntiFox","Identité / URL canonique non validée."],[8,"CyberStrike","Lien identifié dans les sources de veille ; vérifier qu'il s'agit bien de l'entrée initiale."],[9,"HalberdStrike","Identité / URL canonique non validée."],[10,"Shannon","Lien identifié ; distinguer édition Lite et offre Pro, licences différentes."],[11,"Decepticon","Lien identifié ; Apache-2.0 signalée dans un index tiers."],[12,"T3MP3ST","Identité / URL canonique non validée."],[13,"METATRON","Lien identifié par recherche de dépôt ; revue du contenu et licence encore requise."],[14,"VulnClaw","Lien identifié dans la documentation CI du projet."],[15,"RedAmon","Lien identifié."],[16,"Pentest-Swarm-AI","Lien identifié ; AGPL-3.0 signalée ; projet offensif à isoler strictement."],[17,"PentestAgent","Lien identifié ; ne pas confondre avec l'entrée nbshenxm plus bas."],[18,"SAPPER","Identité / URL canonique non validée."],[19,"Deep Eye","Plusieurs homonymes possibles ; URL canonique non validée."],[20,"pentest-ai","Lien identifié."],[21,"NeuroSploit","Lien identifié ; redirection/renommage depuis JoasASantos/NeuroSploit observé."],[22,"Xalgorix","Lien identifié par index ; vérifier la relation avec l'ancien owner xalgord."],[23,"LuaN1aoAgent","Lien identifié."],[24,"Dark-Moon","Lien trouvé dans un index de projets ; vérifier le dépôt et la licence."],[25,"PentesterFlow","Un dépôt opencrawler homonyme est apparu ; identité du projet initial non établie."],[26,"PentestCode","Nom présent dans des règles de détection ; dépôt source canonique non confirmé."],[27,"Vigolium","Lien identifié."],[28,"AIRecon","URL canonique non validée."],[29,"Clearwing","Lien identifié."],[30,"Z3r0","Nom trop ambigu pour attribuer un dépôt."],[31,"Cain","Plusieurs projets portent ce nom ; URL canonique non validée."],[32,"numasec","Lien identifié."],[33,"Pojun","URL canonique non validée."],[34,"StrikeAgent","URL canonique non validée."],[35,"Muteki","Nom ambigu ; URL canonique non validée."],[36,"Pentest Harness","Intitulé générique ; dépôt précis non validé."],[37,"Cyber-AutoAgent","Nom repéré dans des règles de détection ; dépôt source non confirmé."],[38,"Mitsu","Nom ambigu ; URL canonique non validée."],[39,"Zen-Ai-Pentest","Lien identifié."],[40,"AIDA","Lien identifié ; AGPL-3.0 signalée par index tiers."],[41,"AdStrike","URL canonique non validée."],[42,"RedCell","Nom ambigu ; URL canonique non validée."],[43,"cyber-harness","Nom repéré dans des règles de détection ; dépôt source non confirmé."],[44,"Rogue","Nom trop générique ; URL canonique non validée."],[45,"BugTraceAI","URL canonique non validée."],[46,"Vibe Pentest","URL canonique non validée."],[47,"Halberd","Nom ambigu avec HalberdStrike ; URL canonique non validée."],[48,"vulnerator-ai","Lien identifié."],[49,"RedAI","Nom trop générique ; URL canonique non validée."],[50,"TARS","Lien identifié dans l'index de projets."],[51,"deadend-cli","Lien identifié."],[52,"Apex","Nom trop générique ; URL canonique non validée."],[53,"Lyrie","Lien identifié."],[54,"SecGPT","Plusieurs projets/homonymes possibles ; URL canonique non validée."],[55,"BlacksmithAI","Lien identifié dans un index ; vérifier le nom exact du produit et la licence."],[56,"AgntX-Hunter","URL canonique non validée."],[57,"Watchtower","Nom très générique ; URL canonique non validée."],[58,"Zypheron","URL canonique non validée."],[59,"RedWitness","URL canonique non validée."],[60,"agent-smith","Nom générique ; URL canonique non validée."],[61,"cochise","Mentionné dans un contexte de recherche ; dépôt logiciel canonique non établi."],[62,"Phalanx","Nom très générique ; URL canonique non validée."],[63,"Incalmo","URL canonique non validée."],[64,"Executioner","Nom générique ; URL canonique non validée."],[65,"claude-pentest","URL canonique non validée."],[66,"PentestAgent (nbshenxm)","Lien identifié dans une liste de références de code."],[67,"PentestAssistant","Plusieurs homonymes possibles ; URL canonique non validée."],[68,"Moxy","Nom trop générique ; URL canonique non validée."],[69,"pentestkit","Nom générique ; URL canonique non validée."],[70,"Zack AI Scanner","URL canonique non validée."],[71,"AutoPentester","Lien identifié."],[72,"HEAVEN","Nom ambigu ; URL canonique non validée."],[73,"Ares","Nom très générique ; URL canonique non validée."],[74,"SQLMap Skynet","URL canonique non validée."],[75,"CyberSentry","Nom ambigu ; URL canonique non validée."]]
+
+ if(arr.length!==75||new Set(arr.map(x=>x[0])).size!==75||arr.some(([id,name,note])=>!Number.isInteger(id)||id<1||id>75||!name.trim()||typeof note!=='string'))throw Error()
+ data=arr;filter();bot(0,'75 fiches');$('#catalog').textContent='Catalogue · 75 ↗'
+ if(report)add('75 fiches vérifiées. Identifiants de 1 à 75, sans doublon. Ce contrôle porte uniquement sur l’inventaire.')
+ }catch{bot(0,'Erreur');add('Inventaire absent ou invalide.')}
+ finally{$('#audit').disabled=false}
+}
+$('#audit').onclick=()=>audit(true);$('#catalog').onclick=()=>$('#list').showModal();$('#closeList').onclick=()=>$('#list').close();$('#search').oninput=filter
+$('#pair').onclick=()=>$('#link').showModal();$('#closeLink').onclick=()=>$('#link').close()
+async function api(){throw Error("Aperçu local. Lance le serveur sur ton Mac pour utiliser Qwen.")}
+async function status(){
+ try{const r=await api('/status');bot(1,'Disponible');$('#info').textContent=r.model;$('#pair').textContent='● CONNECTÉ';return true}
+ catch(e){bot(1,'Hors ligne');$('#info').textContent=e.message;$('#pair').textContent='◌ LIAISON';return false}
+}
+$('#save').onclick=async()=>{sessionStorage.keyFT=$('#code').value.trim().replace(/^#/,'');$('#code').value='';if(await status())$('#link').close()}
+$('#forget').onclick=()=>{location.reload()}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const box=$('#msg'),txt=box.value.trim()
+ if(!txt||thinking)return
+ box.value='';add(txt,true);thinking=true;bot(1,'Réflexion',true);$('form button:last-child').disabled=true
+ const message={role:'user',content:txt}
+ try{
+ const {answer}=await api('/chat',[...historyChat.slice(-8),message])
+ historyChat.push(message,{role:'assistant',content:answer.slice(0,4000)});add(answer)
+ }catch(e){add(e.message)}
+ finally{thinking=false;$('form button:last-child').disabled=false;await status()}
+}
+$('#voice').onclick=()=>{if(!window.speechSynthesis)return add('Synthèse vocale indisponible.')
+ spoken=!spoken;$('#voice').textContent=spoken?'Voix activée':'Voix désactivée'
+ if(!spoken){speechSynthesis.cancel();speaking=false;bot(2,'En veille')}else add('Voix activée.')}
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition
+let rec
+$('#mic').onclick=()=>{
+ if(!Rec){add('Utilise le micro du clavier iPhone pour dicter ton message.');$('#msg').focus();return}
+ if(listen)return rec.stop()
+ try{rec=new Rec();rec.lang='fr-FR';rec.onstart=()=>{listen=true;bot(2,'Écoute',true)}
+ rec.onresult=e=>{$('#msg').value=e.results[0][0].transcript.slice(0,3000)}
+ rec.onend=()=>{listen=false;bot(2,'En veille')}
+ rec.onerror=()=>add('Dictée indisponible. Essaie le micro du clavier iPhone.');rec.start()}catch{add('Micro indisponible.')}
+}
+add('Aperçu local · Explore les 75 fiches. Le chat Qwen nécessite le serveur Mac.')
+audit(false);status()
+</script></html>
