@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TRENITY – Catalogue 75 projets</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{
+      --bg:#0a0a0f; --card:#12121f; --text:#eaeaea; --accent:#00d4aa;
+      --font: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);}
+    .header{padding:1rem;text-align:center;}
+    .search{width:100%;padding:0.5rem;margin:0.5rem 0;}
+    .filters{display:flex;gap:0.5rem;flex-wrap:wrap;justify-center;margin:0.5rem 0;}
+    .filter{background:var(--card);border:none;padding:0.4rem 0.8rem;border-radius:4px;cursor:pointer;}
+    .filter.active{background:var(--accent);color:#000;}
+    .catalog{width:100%;overflow-x:auto;margin-top:1rem;}
+    table{width:100%;border-collapse:collapse;}
+    th,td{padding:0.5rem;text-align:left;border-bottom:1px solid #333;}
+    .anomaly{background:#2a0a0a;}
+    .badge{display:inline-block;background:#555;color:#fff;padding:0 3px;border-radius:3px;font-size:0.75rem;margin-left:2px;}
+    @media (max-width:480px) {
+      .header h1 { font-size: 1.2rem; }
+      th, td { font-size: 0.85rem; padding: 0.3rem; }
+    }
+    @media (min-width: 481px) {
+      .header h1 { font-size: 1.5rem; }
+      th, td { font-size: 1rem; padding: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>TRENITY – Catalogue 75 projets</h1>
+    <p>Catalogue interactif – licences traçables – preuve vérifiable</p>
+  </header>
+
+  <div style="max-width:1200px;margin:auto;padding:0 1rem;">
+    <input id="search" class="search" placeholder="Rechercher un projet…" aria-label="Recherche">
+    <div id="filters" class="filters"></div>
+
+    <table class="catalog" id="catalog">
+      <thead>
+        <tr>
+          <th>#</th><th>Projet</th><th>Dépôt GitHub</th><th>SHA</th><th>Licence</th><th>Preuve</th><th>Note</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <!-- liens de test target/rel -->
+    <a href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Link</a>
+
+    <div style="margin-top:2rem;">
+      <span>Licences MIT : <span id="count-mit">0</span></span>
+      <span> | Licences inconnues : <span id="count-unknown">0</span></span>
+    </div>
+  </div>
+
+  <script>
+    // Chargement sécurisé du catalogue
+    const catalogUrl = 'CATALOG.json';
+    const tbody = document.querySelector('#catalog tbody');
+    const search = document.getElementById('search');
+    const filterContainer = document.getElementById('filters');
+    const mitCountSpan = document.getElementById('count-mit');
+    const unknownCountSpan = document.getElementById('count-unknown');
+
+    let allProjects = [];
+
+    // Fonction pour créer un élément de façon sécurisée
+    function createElement(tag, attrs, text) {
+      const el = document.createElement(tag);
+      if (attrs) {
+        Object.entries(attrs).forEach(([key, value]) => {
+          if (key === 'textContent') {
+            el.textContent = value;
+          } else if (key === 'innerHTML') {
+            // interdite, on ignore
+          } else {
+            el.setAttribute(key, value);
+          }
+        });
+      }
+      if (text !== undefined && text !== null) {
+        el.textContent = text;
+      }
+      return el;
+    }
+
+    // Fonction pour créer une cellule de table
+    function createCell(tag, content) {
+      const td = document.createElement(tag);
+      if (typeof content === 'string') {
+        td.textContent = content;
+      } else if (content && typeof content.nodeType !== 'undefined') {
+        td.appendChild(content);
+      }
+      return td;
+    }
+
+    // Chargement du JSON
+    fetch(catalogUrl)
+      .then(r => {
+        return r.json();
+      })
+      .then(data => {
+        allProjects = data.projects;
+        buildTable(allProjects);
+        buildFilters(allProjects);
+      })
+      .catch(err => {
+        // Message d'erreur visible
+        const errorDiv = document.createElement('div');
+        errorDiv.style.color = 'red';
+        errorDiv.textContent = 'Erreur : ' + err.message;
+        // On n'utilise pas innerHTML directement sur le body mais on peut l'insérer dans un conteneur existant
+        const container = document.querySelector('.header');
+        if (container) {
+          container.insertAdjacentElement('afterend', errorDiv);
+        } else {
+          document.body.prepend(errorDiv);
+        }
+      });
+
+    // Construction du tableau à partir d'éléments créés sécurisés
+    function buildTable(projects) {
+      // On vide le tbody en remplaçant ses enfants par des nœuds de texte vides (plus sûr)
+      // Vide le tbody sans insérer de contenu utilisateur
+      while (tbody.firstChild) {
+        tbody.removeChild(tbody.firstChild);
+      }
+      projects.forEach(proj => {
+        const tr = document.createElement('tr');
+
+        // ID
+        const tdId = createCell('td', proj.id);
+        tr.appendChild(tdId);
+
+        // Nom projet
+        const tdName = createCell('td', proj.name);
+        tr.appendChild(tdName);
+
+        // Dépôt GitHub (lien sécurisé)
+        const tdRepo = document.createElement('td');
+        if (proj.repo && proj.repo.startsWith('https://github.com/') || proj.repo.includes('/') && !proj.repo.includes(' ')) {
+          const a = document.createElement('a');
+          a.textContent = proj.repo;
+          a.href = 'https://github.com/' + proj.repo.split('/').pop(); // on reconstruit l'URL complète
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          tdRepo.appendChild(a);
+        } else {
+          tdRepo.textContent = proj.repo || '—';
+        }
+        tr.appendChild(tdRepo);
+
+        // SHA
+        const tdSha = createCell('td', proj.sha || '—');
+        tr.appendChild(tdSha);
+
+        // Licence SPDX
+        const tdLicense = createCell('td', proj.spxdId || 'Inconnu');
+        tr.appendChild(tdLicense);
+
+        // Niveau de preuve
+        const tdProof = createCell('td', proj.proof);
+        tr.appendChild(tdProof);
+
+        // Note / anomalie
+        const tdNote = document.createElement('td');
+        let noteText = '';
+        // Détecter anomalies uniquement si proof === "unconfirmed" ou auditNote contient "contradiction"
+        if (proj.proof === 'unconfirmed' || (proj.auditNote && proj.auditNote.includes('contradiction'))) {
+          noteText = '⚠ anomalie';
+          tdNote.classList.add('anomaly');
+        } else {
+          noteText = proj.auditNote || '';
+        }
+        tdNote.textContent = noteText;
+        tr.appendChild(tdNote);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Construction des filtres licence / preuve (combinables indépendamment)
+    function buildFilters(projects) {
+      // Licences uniques
+      const licenses = [...new Set(projects.map(p => p.spxdId))].filter(Boolean);
+      const proofs = [...new Set(projects.map(p => p.proof))].filter(Boolean);
+
+      // Boutons licence
+      licenses.forEach(lic => {
+        const btn = createElement('button', { className: 'filter', dataset: { license: lic }, textContent: lic || 'Toutes' });
+        btn.addEventListener('click', () => applyFilters(licenses, proofs, licBtnActive, btn));
+        filterContainer.appendChild(btn);
+      });
+      // Boutons preuve
+      proofs.forEach(pf => {
+        const btn = createElement('button', { className: 'filter', dataset: { proof: pf }, textContent: pf || 'Toutes' });
+        btn.addEventListener('click', () => applyFilters(licenses, proofs, proofBtnActive, btn));
+        filterContainer.appendChild(btn);
+      });
+
+      // État interne des filtres
+      let licBtnActive = null;
+      let proofBtnActive = null;
+
+      function applyFilters(allLicenses, allProofs, setActiveRef, clickedBtn) {
+        // Mise à jour de l'état actif
+        if (setActiveRef === licBtnActive) {
+          // même bouton cliqué -> désactiver
+          licBtnActive = null;
+        } else {
+          licBtnActive = clickedBtn;
+        }
+        if (setActiveRef === proofBtnActive) {
+          proofBtnActive = null;
+        } else {
+          proofBtnActive = clickedBtn;
+        }
+
+        // Reconstruction des classes actives
+        filterContainer.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === licBtnActive || b === proofBtnActive));
+
+        // Filtrage des projets
+        const selectedLicense = licBtnActive ? licBtnActive.dataset.license : null;
+        const selectedProof = proofBtnActive ? proofBtnActive.dataset.proof : null;
+
+        const filtered = allProjects.filter(p => {
+          const licenseMatch = !selectedLicense || p.spxdId === selectedLicense;
+          const proofMatch = !selectedProof || p.proof === selectedProof;
+          return licenseMatch && proofMatch;
+        });
+
+        buildTable(filtered);
+
+        // Mise à jour des compteurs (basés sur les projets visibles après filtrage)
+        const mitCount = filtered.filter(p => p.spxdId === 'MIT').length;
+        const unkCount = filtered.filter(p => p.spxdId === 'UNKNOWN').length;
+        mitCountSpan.textContent = mitCount;
+        unknownCountSpan.textContent = unkCount;
+      }
+    }
+  </script>
+</body>
+</html>

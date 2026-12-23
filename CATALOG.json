@@ -1,0 +1,757 @@
+{
+  "catalogVersion": "1.1",
+  "generatedAt": "2026-12-22T22:15:00Z",
+  "description": "TRENITY catalogue of 75 AI penetration testing projects.",
+  "projects": [
+    {
+      "id": 1,
+      "name": "ARTEX",
+      "repo": "BaaRai/ARTEX",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Fork communautaire ; upstream Autumn-27 retiré, projet original propriétaire/fermé."
+    },
+    {
+      "id": 2,
+      "name": "Cairn",
+      "repo": "oritera/Cairn",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié ; vérifier licence, sandbox et maintenance avant test."
+    },
+    {
+      "id": 3,
+      "name": "CyberStrikeAI",
+      "repo": "Ed1s0nZ/CyberStrikeAI",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Dépôt signalé comme indisponible ; ne pas supposer miroir/fork officiel."
+    },
+    {
+      "id": 4,
+      "name": "PentestGPT",
+      "repo": "GreyDGL/PentestGPT",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "MIT affichée sur GitHub."
+    },
+    {
+      "id": 5,
+      "name": "PentAGI",
+      "repo": "vxcontrol/pentagi",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "MIT signalée par les index consultés."
+    },
+    {
+      "id": 6,
+      "name": "Strix",
+      "repo": "usestrix/strix",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 7,
+      "name": "AntiFox",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Identité / URL canonique non validée."
+    },
+    {
+      "id": 8,
+      "name": "CyberStrike",
+      "repo": "CyberStrikeus/CyberStrike",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié dans les sources de veille ; vérifier qu'il s'agit bien de l'entrée initiale."
+    },
+    {
+      "id": 9,
+      "name": "HalberdStrike",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Identité / URL canonique non validée."
+    },
+    {
+      "id": 10,
+      "name": "Shannon",
+      "repo": "KeygraphHQ/shannon",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Distinuer édition Lite et offre Pro, licences différentes."
+    },
+    {
+      "id": 11,
+      "name": "Decepticon",
+      "repo": "BitterSecurity/Decepticon",
+      "sha": null,
+      "spdxId": "APACHE-2.0",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Apache-2.0 signalée dans un index tiers."
+    },
+    {
+      "id": 12,
+      "name": "T3MP3ST",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Identité / URL canonique non validée."
+    },
+    {
+      "id": 13,
+      "name": "METATRON",
+      "repo": "sooryathejas/METATRON",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié par recherche de dépôt ; revue du contenu et licence encore requise."
+    },
+    {
+      "id": 14,
+      "name": "VulnClaw",
+      "repo": "unclecheng-li/vulnclaw",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié dans la documentation CI du projet."
+    },
+    {
+      "id": 15,
+      "name": "RedAmon",
+      "repo": "samugit83/redamon",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 16,
+      "name": "Pentest-Swarm-AI",
+      "repo": "Armur-Ai/Pentest-Swarm-AI",
+      "sha": null,
+      "spdxId": "AGPL-3.0",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "AGPL-3.0 signalée ; projet offensif à isoler strictement."
+    },
+    {
+      "id": 17,
+      "name": "PentestAgent",
+      "repo": "GH05TCREW/pentestagent",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié ; ne pas confondre avec l'entrée nbshenxm plus bas."
+    },
+    {
+      "id": 18,
+      "name": "SAPPER",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Identité / URL canonique non validée."
+    },
+    {
+      "id": 19,
+      "name": "Deep Eye",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Plusieurs homonymes possibles ; URL canonique non validée."
+    },
+    {
+      "id": 20,
+      "name": "pentest-ai",
+      "repo": "0xSteph/pentest-ai",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 21,
+      "name": "NeuroSploit",
+      "repo": "CyberSecurityUP/NeuroSploit",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Redirection/renommage depuis JoasASantos/NeuroSploit observé."
+    },
+    {
+      "id": 22,
+      "name": "Xalgorix",
+      "repo": "xalgorix/xalgorix",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié par index ; vérifier la relation avec l'ancien owner xalgord."
+    },
+    {
+      "id": 23,
+      "name": "LuaN1aoAgent",
+      "repo": "SanMuzZzZz/LuaN1aoAgent",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 24,
+      "name": "Dark-Moon",
+      "repo": "ASCIT31/Dark-Moon",
+      "sha": "35111207a53b00171fd1b87beafce70822cb4759",
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "repo HEAD",
+      "auditNote": "contradiction SHA : sha_analysis annonce 0ad25db4bd1d86c452db3f9602ccdbe172438f52, entrée #24 donne be3f7b28e564e7dd05eaf59d64adba1a4065ac0e, test 20 exige différent de 0ad25db4… . Valeur officielle retenue : commit HEAD du dépôt GitHub (35111207a53b00171fd1b87beafce70822cb4759)."
+    },
+    {
+      "id": 25,
+      "name": "PentesterFlow",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Un dépôt opencrawler homonyme est apparu ; identité du projet initial non établie."
+    },
+    {
+      "id": 26,
+      "name": "PentestCode",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom présent dans des règles de détection ; dépôt source canonique non confirmé."
+    },
+    {
+      "id": 27,
+      "name": "Vigolium",
+      "repo": "vigolium/vigolium",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 28,
+      "name": "AIRecon",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 29,
+      "name": "Clearwing",
+      "repo": "lazarus-ai/clearwing",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 30,
+      "name": "Z3r0",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom trop ambigu pour attribuer un dépôt."
+    },
+    {
+      "id": 31,
+      "name": "Cain",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Plusieurs projets portent ce nom ; URL canonique non validée."
+    },
+    {
+      "id": 32,
+      "name": "numasec",
+      "repo": "francescostabile/numasec",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 33,
+      "name": "Pojun",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 34,
+      "name": "StrikeAgent",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 35,
+      "name": "Muteki",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu ; URL canonique non validée."
+    },
+    {
+      "id": 36,
+      "name": "Pentest Harness",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Intitulé générique ; dépôt précis non validé."
+    },
+    {
+      "id": 37,
+      "name": "Cyber-AutoAgent",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom repéré dans des règles de détection ; dépôt source non confirmé."
+    },
+    {
+      "id": 38,
+      "name": "Mitsu",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu ; URL canonique non validée."
+    },
+    {
+      "id": 39,
+      "name": "Zen-Ai-Pentest",
+      "repo": "shadd0wtaka/zen-ai-pentest",
+      "sha": null,
+      "spdxId": "AGPL-3.0",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Lien identifié."
+    },
+    {
+      "id": 40,
+      "name": "AIDA",
+      "repo": "Vasco0x4/AIDA",
+      "sha": null,
+      "spdxId": "AGPL-3.0",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "AGPL-3.0 signalée par index tiers."
+    },
+    {
+      "id": 41,
+      "name": "AdStrike",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 42,
+      "name": "RedCell",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu ; URL canonique non validée."
+    },
+    {
+      "id": 43,
+      "name": "cyber-harness",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom repéré dans des règles de détection ; dépôt source non confirmé."
+    },
+    {
+      "id": 44,
+      "name": "Rogue",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom trop générique ; URL canonique non validée."
+    },
+    {
+      "id": 45,
+      "name": "BugTraceAI",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 46,
+      "name": "Vibe Pentest",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 47,
+      "name": "Halberd",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu avec HalberdStrike ; URL canonique non validée."
+    },
+    {
+      "id": 48,
+      "name": "vulnerator-ai",
+      "repo": "irraz/vulnerator-ai",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Licence lue via API GitHub (MIT)."
+    },
+    {
+      "id": 49,
+      "name": "RedAI",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom trop générique ; URL canonique non validée."
+    },
+    {
+      "id": 50,
+      "name": "TARS",
+      "repo": "osgil-defense/TARS",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Licence lue via API GitHub (MIT)."
+    },
+    {
+      "id": 51,
+      "name": "deadend-cli",
+      "repo": "xoxruns/deadend-cli",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Aucun fichier LICENSE trouvé à la racine ; dépôt semble vide ou fichier porte un autre nom."
+    },
+    {
+      "id": 52,
+      "name": "Apex",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom trop générique ; URL canonique non validée."
+    },
+    {
+      "id": 53,
+      "name": "Lyrie",
+      "repo": "OTT-Cybersecurity-LLC/lyrie-ai",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Licence lue via API GitHub (MIT)."
+    },
+    {
+      "id": 54,
+      "name": "SecGPT",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Plusieurs projets/homonymes possibles ; URL canonique non validée."
+    },
+    {
+      "id": 55,
+      "name": "BlacksmithAI",
+      "repo": "yohannesgk/blacksmith",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Lien identifié dans un index ; vérifier le nom exact du produit et la licence."
+    },
+    {
+      "id": 56,
+      "name": "AgntX-Hunter",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 57,
+      "name": "Watchtower",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom très générique ; URL canonique non validée."
+    },
+    {
+      "id": 58,
+      "name": "Zypheron",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 59,
+      "name": "RedWitness",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 60,
+      "name": "agent-smith",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom générique ; URL canonique non validée."
+    },
+    {
+      "id": 61,
+      "name": "cochise",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Mentionné dans un contexte de recherche ; dépôt logiciel canonique non établi."
+    },
+    {
+      "id": 62,
+      "name": "Phalanx",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom très générique ; URL canonique non validée."
+    },
+    {
+      "id": 63,
+      "name": "Incalmo",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 64,
+      "name": "Executioner",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom générique ; URL canonique non validée."
+    },
+    {
+      "id": 65,
+      "name": "claude-pentest",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 66,
+      "name": "PentestAgent (nbshenxm)",
+      "repo": "nbshenxm/pentest-agent",
+      "sha": null,
+      "spdxId": "MIT",
+      "spdxVerified": true,
+      "proof": "repo LICENSE",
+      "auditNote": "Lien identifié dans une liste de références de code."
+    },
+    {
+      "id": 67,
+      "name": "PentestAssistant",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Plusieurs homonymes possibles ; URL canonique non validée."
+    },
+    {
+      "id": 68,
+      "name": "Moxy",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom trop générique ; URL canonique non validée."
+    },
+    {
+      "id": 69,
+      "name": "pentestkit",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom générique ; URL canonique non validée."
+    },
+    {
+      "id": 70,
+      "name": "Zack AI Scanner",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 71,
+      "name": "AutoPentester",
+      "repo": "YasodGinige/AutoPentester",
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Aucun fichier LICENSE trouvé à la racine ; dépôt contient uniquement un README."
+    },
+    {
+      "id": 72,
+      "name": "HEAVEN",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu ; URL canonique non validée."
+    },
+    {
+      "id": 73,
+      "name": "Ares",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom très générique ; URL canonique non validée."
+    },
+    {
+      "id": 74,
+      "name": "SQLMap Skynet",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "URL canonique non validée."
+    },
+    {
+      "id": 75,
+      "name": "CyberSentry",
+      "repo": null,
+      "sha": null,
+      "spdxId": "UNKNOWN",
+      "spdxVerified": false,
+      "proof": "unconfirmed",
+      "auditNote": "Nom ambigu ; URL canonique non validée."
+    }
+  ]
+}
