@@ -107,7 +107,7 @@ button:disabled { opacity: .4; }
   margin-top: 10px;
 }
 
-#copy { flex: 1; }
+#send {flex:1;background:#52e9ff;color:#030810;font-weight:bold} small {color:#99bdd0} .controls {padding-bottom:18px}
 #ai-test { display: grid; gap: 10px; }
 #ai-status { color: #b6dce9; min-height: 24px; }
 #ai-test button { justify-self: start; }
@@ -135,39 +135,20 @@ summary { color: #6a9fb5; }
   <small>NEURAL INTELLIGENCE TERMINAL</small>
 </header>
 
-<div class="core"></div>
-
-<details>
-  <summary>Installer sur iPhone</summary>
-  <p>Dans Safari, ouvrir le menu Partager puis choisir « Sur l’écran d’accueil ».</p>
-</details>
-
-<section id="chat" aria-live="polite">
-  <div class="message">
-    Connexion Qwen / OpenRouter — test authentifié. Le chat libre n’est pas actif.
-  </div>
-  <form id="ai-test" method="post">
-    <label for="app-token">Jeton d’accès TRENITY</label>
-    <input id="app-token" type="password" autocomplete="off" placeholder="Jeton d’accès (pas la clé OpenRouter)" required>
-    <button id="test-ai" type="submit">TESTER QWEN</button>
-    <div id="ai-status" role="status">Test IA non effectué</div>
-  </form>
-</section>
-
-<div id="status">INITIALISATION</div>
-
-<label for="prompt">Brouillon de travail (non transmis)</label>
-<textarea id="prompt" maxlength="60000" placeholder="Préparer des notes ou une demande..."></textarea>
-
-<div class="controls">
-  <button id="clear" type="button">EFFACER</button>
-  <button id="copy" type="button">COPIER</button>
-  <button id="check" type="button">VÉRIFIER</button>
-</div>
-
+<p>Assistance iPhone et rédaction de notes</p>
+<label for="app-token">Jeton TRENITY</label>
+<input id="app-token" type="password" autocomplete="off" placeholder="APP_TOKEN">
+<section id="chat" aria-live="polite"></section>
+<div id="status" role="status"></div>
+<form id="ask">
+<label for="prompt">Ton message</label>
+<textarea id="prompt" required maxlength="60000" placeholder="Comment installer TRENITY sur mon iPhone ?"></textarea>
+<small>Envoi à OpenRouter et à un modèle gratuit variable avec le contexte récent. Évite les données sensibles.</small>
+<div class="controls"><button type="button" id="clear">Effacer</button><button type="submit" id="send">Envoyer</button></div>
+</form>
 </main>
 
-<script type="module" src="/app.js"></script>
+<script type="module" src="/app.js?v=help1"></script>
 
 </body>
 </html>
