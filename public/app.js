@@ -1,59 +1,42 @@
 "use strict";
 
-const chat = document.querySelector("#chat");
 const prompt = document.querySelector("#prompt");
 const status = document.querySelector("#status");
-const send = document.querySelector("#send");
+const copy = document.querySelector("#copy");
 const clear = document.querySelector("#clear");
-
-function message(role, content) {
-  const el = document.createElement("div");
-  el.className = `message ${role}`;
-  el.textContent = content;
-  chat.appendChild(el);
-  el.scrollIntoView({ behavior: "smooth" });
-}
+const check = document.querySelector("#check");
 
 async function verifier() {
-  status.textContent = "VERIFICATION DU SERVEUR";
-
+  check.disabled = true;
+  status.textContent = "Vérification du serveur…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch("/health", {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
+    const response = await fetch("/health", { cache: "no-store", signal: controller.signal });
+    if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
-
-    status.textContent = data.status === "online"
-      ? "SERVEUR CONNECTE"
-      : "SERVEUR INDISPONIBLE";
-
+    if (data.application !== "TRENITY" || data.status !== "online") throw new Error("État inattendu");
+    status.textContent = "Serveur joignable · assistant IA indisponible";
   } catch {
-    status.textContent = "ERREUR DE CONNEXION";
+    status.textContent = "Serveur non joignable · brouillon disponible";
+  } finally {
+    clearTimeout(timeout);
+    check.disabled = false;
   }
 }
 
-send.addEventListener("click", () => {
-  const text = prompt.value.trim();
-
-  if (!text) return;
-
-  message("user", text);
-  prompt.value = "";
-
-  message(
-    "assistant",
-    "Interface opérationnelle. Mode diagnostic."
-  );
+copy.addEventListener("click", async () => {
+  if (!prompt.value.trim()) return;
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    status.textContent = "Brouillon copié";
+  } catch {
+    prompt.focus();
+    prompt.select();
+    status.textContent = "Sélectionnez Copier dans le menu de Safari.";
+  }
 });
 
-clear.addEventListener("click", () => {
-  chat.replaceChildren();
-  verifier();
-});
-
+clear.addEventListener("click", () => { prompt.value = ""; prompt.focus(); });
+check.addEventListener("click", verifier);
 verifier();
