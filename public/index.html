@@ -108,6 +108,10 @@ button:disabled { opacity: .4; }
 }
 
 #copy { flex: 1; }
+#ai-test { display: grid; gap: 10px; }
+#ai-status { color: #b6dce9; min-height: 24px; }
+#ai-test button { justify-self: start; }
+label { font-size: 15px; }
 button:focus-visible, textarea:focus-visible { outline: 2px solid #52e9ff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .core { animation: none; } }
 
@@ -140,8 +144,14 @@ summary { color: #6a9fb5; }
 
 <section id="chat" aria-live="polite">
   <div class="message">
-    TRENITY — Le moteur IA n’est pas encore disponible.
+    Connexion Qwen / OpenRouter — test authentifié. Le chat libre n’est pas actif.
   </div>
+  <form id="ai-test" method="post">
+    <label for="app-token">Jeton d’accès TRENITY</label>
+    <input id="app-token" type="password" autocomplete="off" placeholder="Jeton d’accès (pas la clé OpenRouter)" required>
+    <button id="test-ai" type="submit">TESTER QWEN</button>
+    <div id="ai-status" role="status">Test IA non effectué</div>
+  </form>
 </section>
 
 <div id="status">INITIALISATION</div>
