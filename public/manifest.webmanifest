@@ -1,0 +1,12 @@
+{
+  "name": "TRENITY",
+  "short_name": "TRENITY",
+  "lang": "fr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#030810",
+  "theme_color": "#030810",
+  "description": "Espace mobile de documentation et de diagnostic TRENITY."
+}

@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030810">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRENITY">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>TRENITY AI</title>
 <style>
 * { box-sizing: border-box; }
@@ -22,7 +25,7 @@ main {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 18px;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
 }
 
 header {
@@ -104,7 +107,13 @@ button:disabled { opacity: .4; }
   margin-top: 10px;
 }
 
-#send { flex: 1; }
+#copy { flex: 1; }
+#ai-test { display: grid; gap: 10px; }
+#ai-status { color: #b6dce9; min-height: 24px; }
+#ai-test button { justify-self: start; }
+label { font-size: 15px; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid #52e9ff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .core { animation: none; } }
 
 #status {
   color: #52e9ff;
@@ -129,28 +138,31 @@ summary { color: #6a9fb5; }
 <div class="core"></div>
 
 <details>
-  <summary>Configuration sécurisée</summary>
-  <input id="token"
-         type="password"
-         placeholder="Jeton d'accès TRENITY"
-         autocomplete="off">
+  <summary>Installer sur iPhone</summary>
+  <p>Dans Safari, ouvrir le menu Partager puis choisir « Sur l’écran d’accueil ».</p>
 </details>
 
 <section id="chat" aria-live="polite">
   <div class="message">
-    TRENITY — Interface initialisée.
-    Connexion IA en attente.
+    Connexion Qwen / OpenRouter — test authentifié. Le chat libre n’est pas actif.
   </div>
+  <form id="ai-test" method="post">
+    <label for="app-token">Jeton d’accès TRENITY</label>
+    <input id="app-token" type="password" autocomplete="off" placeholder="Jeton d’accès (pas la clé OpenRouter)" required>
+    <button id="test-ai" type="submit">TESTER QWEN</button>
+    <div id="ai-status" role="status">Test IA non effectué</div>
+  </form>
 </section>
 
 <div id="status">INITIALISATION</div>
 
-<textarea id="prompt"
-placeholder="Transmettre une instruction..."></textarea>
+<label for="prompt">Brouillon de travail (non transmis)</label>
+<textarea id="prompt" maxlength="60000" placeholder="Préparer des notes ou une demande..."></textarea>
 
 <div class="controls">
-  <button id="clear">EFFACER</button>
-  <button id="send">TRANSMETTRE</button>
+  <button id="clear" type="button">EFFACER</button>
+  <button id="copy" type="button">COPIER</button>
+  <button id="check" type="button">VÉRIFIER</button>
 </div>
 
 </main>

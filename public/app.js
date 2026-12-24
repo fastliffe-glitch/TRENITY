@@ -1,59 +1,91 @@
-"use strict";
+import { CONFIG } from "./config.js";
 
-const chat = document.querySelector("#chat");
 const prompt = document.querySelector("#prompt");
 const status = document.querySelector("#status");
-const send = document.querySelector("#send");
+const copy = document.querySelector("#copy");
 const clear = document.querySelector("#clear");
+const check = document.querySelector("#check");
+const testForm = document.querySelector("#ai-test");
+const tokenInput = document.querySelector("#app-token");
+const aiStatus = document.querySelector("#ai-status");
+const aiButton = document.querySelector("#test-ai");
 
-function message(role, content) {
-  const el = document.createElement("div");
-  el.className = `message ${role}`;
-  el.textContent = content;
-  chat.appendChild(el);
-  el.scrollIntoView({ behavior: "smooth" });
-}
+const errors = Object.freeze({
+  AUTH_NOT_CONFIGURED: "Le jeton TRENITY n’est pas configuré sur le serveur.",
+  UNAUTHORIZED: "Jeton TRENITY incorrect.",
+  PROVIDER_NOT_CONFIGURED: "Clé OpenRouter absente du serveur.",
+  FREE_MODEL_NOT_CONFIGURED: "Modèle gratuit non configuré.",
+  PROVIDER_AUTH_REJECTED: "OpenRouter a refusé la clé du serveur.",
+  BILLING_BLOCKED: "Appel bloqué par le fournisseur. Aucun modèle payant ne sera choisi.",
+  PROVIDER_RATE_LIMIT: "Quota OpenRouter atteint. Réessayez plus tard.",
+  MODEL_UNAVAILABLE: "Modèle gratuit indisponible.",
+  PROVIDER_TIMEOUT: "Délai de réponse dépassé.",
+  UNEXPECTED_AI_RESPONSE: "Réponse inattendue du modèle.",
+  PROVIDER_UNAVAILABLE: "Fournisseur temporairement indisponible."
+});
 
 async function verifier() {
-  status.textContent = "VERIFICATION DU SERVEUR";
-
+  check.disabled = true;
+  status.textContent = "Vérification du serveur…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.healthTimeout);
   try {
-    const response = await fetch("/health", {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
+    const response = await fetch(CONFIG.healthEndpoint, { cache: "no-store", signal: controller.signal });
+    if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
-
-    status.textContent = data.status === "online"
-      ? "SERVEUR CONNECTE"
-      : "SERVEUR INDISPONIBLE";
-
+    if (data.application !== CONFIG.application || data.status !== "online") throw new Error("État inattendu");
+    status.textContent = data.provider_configured && data.authentication_configured && data.model_configured
+      ? "Serveur joignable · configuration IA détectée"
+      : "Serveur joignable · configuration IA incomplète";
   } catch {
-    status.textContent = "ERREUR DE CONNEXION";
+    status.textContent = "Serveur non joignable · brouillon disponible";
+  } finally {
+    clearTimeout(timeout);
+    check.disabled = false;
   }
 }
 
-send.addEventListener("click", () => {
-  const text = prompt.value.trim();
-
-  if (!text) return;
-
-  message("user", text);
-  prompt.value = "";
-
-  message(
-    "assistant",
-    "Interface opérationnelle. Mode diagnostic."
-  );
+testForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (aiButton.disabled || !tokenInput.value) return;
+  const token = tokenInput.value;
+  tokenInput.value = "";
+  aiButton.disabled = true;
+  aiStatus.textContent = "Test de connexion Qwen en cours…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), CONFIG.aiTimeout);
+  try {
+    const response = await fetch(CONFIG.aiCheckEndpoint, {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token },
+      cache: "no-store",
+      signal: controller.signal
+    });
+    const data = await response.json();
+    if (response.ok && data.status === "connected" && data.reply === "TRENITY_OK" && data.scope === "connectivity_test_only") {
+      aiStatus.textContent = "Connexion Qwen confirmée · réponse réelle : " + data.reply;
+    } else {
+      aiStatus.textContent = Object.hasOwn(errors, data.error) ? errors[data.error] : "Test non confirmé.";
+    }
+  } catch {
+    aiStatus.textContent = "Test non confirmé : le serveur n’a pas répondu.";
+  } finally {
+    clearTimeout(timeout);
+    aiButton.disabled = false;
+  }
 });
 
-clear.addEventListener("click", () => {
-  chat.replaceChildren();
-  verifier();
+copy.addEventListener("click", async () => {
+  if (!prompt.value.trim()) return;
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    status.textContent = "Brouillon copié";
+  } catch {
+    prompt.focus();
+    prompt.select();
+    status.textContent = "Sélectionnez Copier dans le menu de Safari.";
+  }
 });
-
+clear.addEventListener("click", () => { prompt.value = ""; prompt.focus(); });
+check.addEventListener("click", verifier);
 verifier();
