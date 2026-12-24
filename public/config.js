@@ -1,10 +1,9 @@
 export const CONFIG = Object.freeze({
   application: "TRENITY",
-  version: "1.0.0",
-  endpoint: "/chat",
+  version: "1.1.0",
   healthEndpoint: "/health",
-  maxPromptLength: 60000,
-  maxMessages: 30,
-  timeout: 65000,
-  maxAttempts: 4
+  aiCheckEndpoint: "/ai-check",
+  maxDraftLength: 60000,
+  healthTimeout: 10000,
+  aiTimeout: 65000
 });
