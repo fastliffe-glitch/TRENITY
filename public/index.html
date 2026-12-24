@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TRENITY AI</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #030810;
+  color: #dceeff;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+header {
+  border-bottom: 1px solid #16465c;
+  padding: 20px 0;
+}
+
+h1 {
+  margin: 0;
+  color: #52e9ff;
+  letter-spacing: 8px;
+  text-shadow: 0 0 24px #00bfff;
+}
+
+small { color: #6a9fb5; }
+
+.core {
+  width: 100px;
+  height: 100px;
+  margin: 30px auto;
+  border: 2px solid #32dfff;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #007b9e;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 65px #00d9ff; }
+}
+
+#chat {
+  flex: 1;
+  min-height: 200px;
+}
+
+.message {
+  background: #0a1623;
+  border: 1px solid #173b50;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  border-left: 3px solid #52e9ff;
+}
+
+textarea, input {
+  width: 100%;
+  background: #091521;
+  color: white;
+  border: 1px solid #24566b;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+button {
+  background: #082b3d;
+  border: 1px solid #39dfff;
+  color: #7defff;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+}
+
+button:disabled { opacity: .4; }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#send { flex: 1; }
+
+#status {
+  color: #52e9ff;
+  min-height: 30px;
+  font-size: 13px;
+}
+
+details { margin: 15px 0; }
+
+summary { color: #6a9fb5; }
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <h1>TRENITY</h1>
+  <small>NEURAL INTELLIGENCE TERMINAL</small>
+</header>
+
+<div class="core"></div>
+
+<details>
+  <summary>Configuration sécurisée</summary>
+  <input id="token"
+         type="password"
+         placeholder="Jeton d'accès TRENITY"
+         autocomplete="off">
+</details>
+
+<section id="chat" aria-live="polite">
+  <div class="message">
+    TRENITY — Interface initialisée.
+    Connexion IA en attente.
+  </div>
+</section>
+
+<div id="status">INITIALISATION</div>
+
+<textarea id="prompt"
+placeholder="Transmettre une instruction..."></textarea>
+
+<div class="controls">
+  <button id="clear">EFFACER</button>
+  <button id="send">TRANSMETTRE</button>
+</div>
+
+</main>
+
+<script type="module" src="/app.js"></script>
+
+</body>
+</html>
